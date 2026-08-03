@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Testing1 = () => {
+const DashboardManager = () => {
   return (
     <div>
       
@@ -8,4 +8,4 @@ const Testing1 = () => {
   )
 }
 
-export default Testing1
+export default DashboardManager

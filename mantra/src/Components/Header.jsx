@@ -15,8 +15,6 @@ const Header = () => {
     <div className='w-full flex justify-center p-4 `bg-gradient-to-br` from-amber-50 via-orange-50 to-stone-100'>
       <div className='relative w-full max-w-sm bg-white/40 backdrop-blur-md rounded-2xl border border-amber-100/50 
            shadow-xl shadow-amber-900/10 overflow-hidden'>
-        
-        {/* Top Border Symbols: Uses opacity for a smooth fade instead of snapping in/out of existence */}
         <div 
           style={{ fontFamily: "'Yatra One', serif" }}
           className={`absolute top-2 left-0 w-full text-center text-xs font-bold text-amber-800/70 tracking-widest leading-none transition-opacity duration-500 whitespace-nowrap overflow-hidden px-4 ${
