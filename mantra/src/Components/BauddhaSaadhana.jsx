@@ -4,7 +4,7 @@ import { FaPause, FaPlay, FaUndo } from 'react-icons/fa';
 import { useAuth } from './AuthContext';
 
 const BauddhaSaadhana = ({clickedBudd}) => {
-    const {authFetch} = useAuth();
+    const { authFetch,token } = useAuth();
     const[clickedMantra,setClickedMantra]=useState(null);
     const[text,setText]=useState([]);
     const[isPaused,setIsPaused]=useState(false);
@@ -12,17 +12,19 @@ const BauddhaSaadhana = ({clickedBudd}) => {
     const countRef = useRef(0);
     const containerRef = useRef(null);
     const[toast,setToast]=useState(null);
-
+ 
     const showToast = (type,message)=>{
       setToast({type,message});
       setTimeout(()=>setToast(null),3500);
     };
 
     const saveMantraCountToBackend = async (mantraName, countValue) => {
-      const token = localStorage.getItem('token');
-      if(!token) {console.log('no user, not saved'); return;}
+      if(!token) {
+        showToast('warning', 'साधना सुरक्षित गर्न लग-इन गर्नुहोस्।');
+        return;
+      }
       try {
-        const response = await authFetch('http://localhost:5000/api/mantra/increment',{
+        const response = await authFetch('/api/mantra/increment',{
           method:'POST',
           headers: {'Content-Type':'application/json'},
           body: JSON.stringify({mantraName,count:countValue})
@@ -46,7 +48,7 @@ const BauddhaSaadhana = ({clickedBudd}) => {
             ])
             if(countRef.current >=108) {
               clearInterval(interval);
-              saveMantraCountToBackend(clickedBudd.key,108);
+              saveMantraCountToBackend(clickedMantra,108);
             }
         },1000);
         return () => clearInterval(interval);

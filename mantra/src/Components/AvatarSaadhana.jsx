@@ -4,7 +4,7 @@ import { AiOutlineClose } from 'react-icons/ai';
 import { useAuth } from './AuthContext';
 
 const AvatarSaadhana = ({clickedAvtarName}) => {
-    const{authFetch}=useAuth();
+    const{authFetch,token}=useAuth();
     const[clickedMantra,setClickedMantra]=useState(null);
     const[text,setText]=useState([]);
     const countRef = useRef(0);
@@ -19,10 +19,12 @@ const AvatarSaadhana = ({clickedAvtarName}) => {
     };
 
     const saveMantraCountToBackend = async(mantraName,countValue)=>{
-      const token = localStorage.getItem('token');
-      if(!token){console.log('no user, not saved'); return;}
+      if(!token) {
+        showToast('warning', 'साधना सुरक्षित गर्न लग-इन गर्नुहोस्।');
+        return;
+      }
       try {
-        const response = await authFetch('http://localhost:5000/api/mantra/increment',{
+        const response = await authFetch('/api/mantra/increment',{
           method:'POST',
           headers:{'Content-Type':'application/json'},
           body: JSON.stringify({mantraName, count:countValue})
@@ -46,7 +48,7 @@ const AvatarSaadhana = ({clickedAvtarName}) => {
             ])
             if(countRef.current >=108) {
               clearInterval(interval);
-              saveMantraCountToBackend(clickedAvtarName.key,108)
+              saveMantraCountToBackend(clickedMantra,108)
             }
         },1000);
         return () => clearInterval(interval);

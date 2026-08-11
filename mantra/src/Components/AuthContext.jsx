@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react'
 
 const AuthContext = createContext(); 
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const AuthProvider = ({children}) => {
     const[token,setToken]=useState(null);
     const[user,setUser]=useState(null);
@@ -14,7 +16,7 @@ export const AuthProvider = ({children}) => {
         const fetchUser = async () => {
             setToken(savedToken);
             try {
-                const response = await fetch('http://localhost:5000/api/auth/me',{
+                const response = await fetch(`${API_URL}/api/auth/me`,{
                     headers: {Authorization: `Bearer ${savedToken}`}
                 });
                 const data = await response.json();
@@ -41,6 +43,7 @@ export const AuthProvider = ({children}) => {
     const handleLoginSuccess = (userData,newToken) => {
         setUser(userData || {name:'साधक जी'});
         setToken(newToken);
+        localStorage.setItem('token', newToken);
         setShowAuthForm(false);
     }
     const handleLogout = () => {
@@ -48,9 +51,9 @@ export const AuthProvider = ({children}) => {
         setToken(null);
         setUser(null);
     };
-    const authFetch = async (URL, options = {}) => {
+    const authFetch = async (path, options = {}) => {
         const currentToken = localStorage.getItem('token');
-        const response = await fetch(URL,{
+        const response = await fetch(`${API_URL}${path}`,{
             ...options,
             headers: {
                 ...(options.headers || {}),

@@ -4,7 +4,7 @@ import { FaPause, FaPlay, FaUndo } from 'react-icons/fa';
 import { useAuth } from './AuthContext';
 
 const Devas33Saadhana = ({clickedDeva}) => {
-    const {authFetch} = useAuth();
+    const {authFetch, token} = useAuth();
     const[clickedMantra,setClickedMantra]=useState(null);
     const[text,setText]=useState([]);
     const[isPaused,setIsPaused]=useState(false);
@@ -19,13 +19,12 @@ const Devas33Saadhana = ({clickedDeva}) => {
     };
 
     const saveMantraCountToBackend = async(mantraName,countValue)=>{
-      const token = localStorage.getItem('token');
       if(!token){
-        console.log('no user, not saved'); 
+        showToast('warning', 'साधना सुरक्षित गर्न लग-इन गर्नुहोस्।'); 
         return;
       } 
       try {
-        const response = await authFetch('http://localhost:5000/api/mantra/increment',{
+        const response = await authFetch('/api/mantra/increment',{
           method:'POST',
           headers: {'Content-Type':'application/json'},
           body: JSON.stringify({mantraName,count:countValue})
@@ -49,6 +48,7 @@ const Devas33Saadhana = ({clickedDeva}) => {
         ]);
         if(countRef.current >= 108) {
           clearInterval(interval);
+          saveMantraCountToBackend(clickedMantra,108);
         }
         },1000);
         return()=>clearInterval(interval);
@@ -61,7 +61,7 @@ const Devas33Saadhana = ({clickedDeva}) => {
             behavior:'auto'
           })
         }
-      },[text,isPaused,])
+      },[text,isPaused,clickedMantra]);
     
     const handleClickedMantra = (item) => {
       countRef.current=0;

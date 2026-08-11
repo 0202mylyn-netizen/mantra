@@ -92,15 +92,15 @@ const Form = ({ onClose, onLoginSuccess }) => {
             
             <div className='text-center mb-5 sm:mb-6 mt-2 sm:mt-0'>
                 <span className='text-2xl sm:text-3xl text-orange-600 block mb-1'>
-                    ✨ ॐ ✨
+                    ॐ 
                 </span>
                 <h2 className='text-xl sm:text-2xl font-bold text-amber-900'>
                     {isLogin ? 'साधनामा लग-इन' : 'साधनामा जोडिनुहोस्'}
                 </h2>
                 <p className='text-xs sm:text-sm text-amber-700 mt-1'>
                     {isLogin 
-                        ? 'आफ्नो साधनाको अभिलेख निरन्तर राख्न प्रवेश गर्नुहोस्।' 
-                        : 'आफ्नो साधनाको स्थायी अभिलेख राख्न परिवारको सदस्य बन्नुहोस्।'}
+                        ? 'आफ्नो साधनाको अभिलेख निरन्तर राख्न साइन इन गर्नुहोस्।' 
+                        : 'आफ्नो साधनाको स्थायी अभिलेख राख्न साइन अप गर्नुहोस्।'}
                 </p>
             </div>
 

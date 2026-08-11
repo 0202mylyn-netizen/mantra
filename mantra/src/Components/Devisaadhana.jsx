@@ -2,11 +2,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FaPlay, FaUndo } from "react-icons/fa";
 import { FaPause } from "react-icons/fa";
 import { AiOutlineClose } from "react-icons/ai";
-import JapCounter from './JapCounter';
 import { useAuth } from './AuthContext';
 
 const Devisaadhana = ({clickedDevis}) => {
-  const{authFetch} = useAuth();
+  const{authFetch,token} = useAuth();
   const[clickedMantra,setClickedMantra]=useState(null);
   const[text,setText]=useState([]);
   const[isPaused,setIsPaused]=useState(false);
@@ -21,16 +20,17 @@ const Devisaadhana = ({clickedDevis}) => {
   };
 
   const saveMantraCountToBackend = async (mantraName, countValue) => {
-    const token = localStorage.getItem('token');
-    if(!token){console.log('no user, not saved'); return;}
+    if(!token){
+      showToast('warning', 'साधना सुरक्षित गर्न लग-इन गर्नुहोस्।');
+       return;}
     try {
-      const response = await authFetch('http://localhost:5000/api/mantra/increment',{
+      const response = await authFetch('/api/mantra/increment',{
         method:'POST',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({mantraName, count: countValue})
       });
       const data = await response.json();
-      if(!response.ok) {
+      if(response.ok) {
         showToast('success','साधना सुरक्षित भयो! १०८ जप सम्पन्न।')
       } else {
         showToast('error','साधना सुरक्षित हुन सकेन, फेरि प्रयास गर्नुहोस्।')
@@ -47,6 +47,7 @@ const Devisaadhana = ({clickedDevis}) => {
     setText(prev=>[...prev,`${countRef.current} - ${clickedMantra}`]);
     if(countRef.current >= 108) {
       clearInterval(interval);
+      saveMantraCountToBackend(clickedMantra, 108);
     }
     },1000);
     return()=>clearInterval(interval);

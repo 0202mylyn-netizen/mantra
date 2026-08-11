@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import { useAuth } from './AuthContext';
 
-const API_URL = 'http://localhost:5000';
-
 const Dashboard = ({ onClose }) => {
   const {token,authFetch}=useAuth();
   const [progress, setProgress] = useState({});
@@ -22,7 +20,7 @@ const Dashboard = ({ onClose }) => {
       setLoading(true);
       setError(null);
       try {
-        const response = await authFetch(`${API_URL}/api/mantra/progress`);
+        const response = await authFetch(`/api/mantra/progress`);
         const data = await response.json();
         if(!isMounted) return;
         if(response.ok){
@@ -64,19 +62,18 @@ const Dashboard = ({ onClose }) => {
         <div className="flex items-center justify-center gap-2 border-b border-amber-200/40 m-4">
           <h2 className="text-base font-bold text-amber-900 tracking-wide">मंत्र गणनाको प्रतिलेख</h2>
         </div>
-
-        <div className="w-max mx-auto bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-xl p-3 flex items-center justify-between shadow-inner mb-4">
-          <span className="text-xs font-medium">कुल सम्पन्न जप संख्याको अभिलेख</span>
-        </div>
-
-        <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
-          {mantraEntries.length === 0 ? (
-            <p className="text-center text-xs text-amber-800/60 py-4">अहिलेसम्म कुनै मन्त्र जप गरिएको छैन।</p>
+        <div className='flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-1'>
+          {loading ? (
+            <div className="text-center p-4 text-amber-800 text-xs">साधना विवरण लोड हुँदैछ...</div>
+          ) : error ? (
+            <div className="text-center p-4 text-red-500 text-xs">{error}</div>
+          ) : mantraEntries.length === 0 ? (
+            <p className="text-center text-xs text-amber-800/60 py-8">अहिलेसम्म कुनै मन्त्र जप गरिएको छैन।</p>
           ) : (
             mantraEntries.map(([mantraName,count])=>(
               <div key={mantraName}
-                   className='flex items-center justify-center text-[11px] text-amber-950 py-2 border-b border-amber-100/50'>
-                <span className="truncate max-w-[180px]">✨ {mantraName}</span>
+                   className='flex items-center justify-between text-[11px] text-amber-950 py-2 border-b border-amber-100/50'>
+                <span className="truncate max-w-[65%]">{mantraName}</span>
                 <span className="text-orange-700 font-bold">{count} पटक</span>
               </div>
             ))

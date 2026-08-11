@@ -4,13 +4,14 @@ import { FaPause, FaPlay, FaUndo } from 'react-icons/fa';
 import { useAuth } from './AuthContext';
 
 const DeveeSaadhana = ({clickedDeve}) => {
-    const{authFetch}=useAuth();
+    const{authFetch, token}=useAuth();
     const[clickedMantra,setClickedMantra]=useState(null);
     const[isPaused,setIsPaused]=useState(false);
     const[text,setText]=useState(null);
     const[restartKey,setRestartKey]=useState(0);
     const countRef = useRef(0);
     const containerRef = useRef(null);
+    const[toast,setToast]=useState(null);
 
     const showToast = (type,message) => {
         setToast({type,message});
@@ -18,19 +19,18 @@ const DeveeSaadhana = ({clickedDeve}) => {
     }
 
     const saveMantraCountToBackend = async (mantraName,countValue)=>{
-        const token = localStorage.getItem('token');
         if(!token){
-            console.log('no user, not saved');
+            showToast('warning', 'साधना सुरक्षित गर्न लग-इन गर्नुहोस्।');
             return;
         }
         try {
-            const response = await authFetch('http://localhost:5000/api/mantra/increment',{
+            const response = await authFetch('/api/mantra/increment',{
                 method:'POST',
                 headers:{'Content-Type':'application/json'},
                 body:JSON.stringify({mantraName,count:countValue})
             });
             const data = await response.json();
-            if(!response.ok){
+            if(response.ok){
                 showToast('success','साधना सुरक्षित भयो! १०८ जप सम्पन्न।');
             } else {
                 showToast('error','साधना सुरक्षित हुन सकेन, फेरि प्रयास गर्नुहोस्।')
@@ -45,7 +45,10 @@ const DeveeSaadhana = ({clickedDeve}) => {
         const interval = setInterval(()=>{
             countRef.current++;
             setText(prev=>[...prev,`${countRef.current}-${clickedMantra}`]);
-            if(countRef.current >= 108) clearInterval(interval);
+            if(countRef.current >= 108) {
+                clearInterval(interval);
+                saveMantraCountToBackend(clickedMantra,108);
+            }
         },1000);
         return () => clearInterval(interval);
     },[isPaused,clickedMantra,restartKey]);

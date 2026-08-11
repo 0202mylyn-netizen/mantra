@@ -1,7 +1,6 @@
 import React, { createContext, useState } from 'react'
 import Header from './Components/Header'
 import Bhagwans from './Components/Bhagwans'
-import Testing1 from './Components/Testing1'
 import Tridevis from './Components/Tridevis'
 import Devas33 from './Components/Devas33'
 import Bauddha from './Components/Bauddha'
@@ -11,6 +10,7 @@ import DivyaShakti from './Components/DivyaShakti'
 import FeedbackSection from './Components/FeedbackSection'
 import Navbar from './Components/Navbar'
 import { AuthProvider } from './Components/AuthContext'
+import Footer from './Components/Footer'
 
 export const ClickedContext = createContext();
 
@@ -34,7 +34,7 @@ const App = () => {
           <Avataras/>
           <Devis/>
           <DivyaShakti/>
-          <Testing1/>
+          <Footer/>
         </div>
       </AuthProvider>
     </ClickedContext.Provider>

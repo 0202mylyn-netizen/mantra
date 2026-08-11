@@ -45,10 +45,10 @@ const DivyaShakti = () => {
         दिव्य शक्ति
       </button>
         {isActive && (
-            <div className='w-full border-stone-100 rounded-lg -mt-3 p-4 sm:p-6 text-center flex flex-wrap justify-center gap-2'>
+            <div className='w-full border-stone-100 rounded-lg mt-1 p-4 sm:p-6 text-center flex flex-wrap justify-center gap-2'>
                 {divyShakti.map(shaktis=>(
                     <button key={shaktis.id}
-                            className={`px-2 py-2 rounded-xl text-sm sm:text-lg transition-all duration-200 border border-amber-300/60
+                            className={`px-2 py-1 rounded-xl text-sm sm:text-lg transition-all duration-200 border border-amber-300/60
                                 ${(clickedShaktis?.id === shaktis.id)
                                   ? 'bg-amber-600 text-white shadow-md shadow-amber-200' 
                                   : 'bg-white/90 text-amber-900/80'
