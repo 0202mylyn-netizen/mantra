@@ -12,7 +12,7 @@ const app = express();
 app.use(express.json());
 
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.CLIENT_URL || 'http://localhost:5173',
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
 }));
@@ -29,6 +29,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/mantra', mantraRoutes);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, ()=>{
+app.listen(PORT,'0.0.0.0', ()=>{
     console.log(`backend is running in ${PORT}`);
 });
