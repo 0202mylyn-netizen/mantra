@@ -45,7 +45,7 @@ const Bauddha = () => {
         </button>
         <div className='w-full'>
           {isActive && (
-            <div className='w-full bg-white border-stone-100 rounded-lg p-4 sm:p-6 text-center'>
+            <div className='w-full border-stone-100 rounded-lg p-4 sm:p-6 text-center'>
               <div className='flex flex-wrap justify-center gap-1'>
                 {buddhaMantras.map(bud=>(
                   <button key={bud.id}

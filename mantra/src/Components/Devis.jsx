@@ -50,8 +50,8 @@ const Devis = () => {
                     onClick={()=>handleClickedDevee(devee)}
                     className={`px-4 sm:px-6 py-1 rounded-xl text-sm sm:text-lg shadow-md active:scale-95 transition-all duration-150 tap-highlight-transparent border whitespace-nowrap
                         ${clickedDevee?.id === devee?.id
-                        ? 'bg-amber-600 text-white border-amber-600 shadow-amber-200'
-                        : 'text-amber-800 bg-amber-50/50 border-amber-200 active:bg-amber-100 md:hover:bg-amber-50'
+                        ? 'bg-amber-700/80 text-white border-amber-600 shadow-amber-200'
+                        : 'bg-white/90 text-amber-900/80 border-amber-200 active:bg-amber-100 md:hover:bg-amber-50'
                         }`}
             >
                 {devee.displayName}

@@ -42,7 +42,7 @@ const Devas33 = () => {
             ३३ कोटी दिव्य देव
         </button>
         {isActive && (
-            <div className='w-full bg-white border-stone-100 rounded-lg p-4 sm:p-6'>
+            <div className='w-full border-stone-100 rounded-lg p-4 sm:p-6'>
                 <div className='flex gap-1.5 justify-center'>
                     {devas.map(dev=>(
                         <button key={dev.id}
@@ -50,7 +50,7 @@ const Devas33 = () => {
                                     duration-100 tracking-wide active:scale-95
                                     ${(isActive && clickedDevas?.id === dev.id)
                                         ? 'bg-amber-700/80 text-white shadow-md' 
-                                        : 'bg-white/90 text-amber-900/80'}
+                                        : 'bg-white/90 text-amber-900/80 active:bg-amber-100 md:hover:bg-amber-50'}
                                     `}
                                 onClick={()=>handleClickedDevas(dev)}
                         >
