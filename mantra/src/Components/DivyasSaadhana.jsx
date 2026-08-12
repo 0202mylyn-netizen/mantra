@@ -45,9 +45,10 @@ const DivyasSaadhana = ({clickedDivyaShaktis}) => {
         const interval = setInterval(()=>{
             countRef.current++;
             setText(prev=>[...prev,`${countRef.current}-${clickedMantra}`])
-            if(countRef.current >=108)
+            if(countRef.current >=108) {
                 clearInterval(interval);
                 saveMantraCountToBackend(clickedMantra,108);
+            }
         },1000);
         return ()=>clearInterval(interval);
     },[isPaused,restartKey,clickedMantra]);
