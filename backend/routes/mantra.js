@@ -5,11 +5,12 @@ import auth from '../middleware/auth.js';
 const router = express.Router();
 
 router.post('/increment', auth, async (req, res)=>{
-    const {mantraName} = req.body;
+    const {mantraName, count} = req.body;
 
     if(!mantraName) {
         return res.status(400).json({message: 'मन्त्रको नाम आवश्यक छ।'});
     }
+    const incrementAmount = count || 108;
 
     try {
         const user = await User.findById(req.userId);
@@ -17,7 +18,7 @@ router.post('/increment', auth, async (req, res)=>{
 
         const currentCount = user.mantraProgress.get(mantraName) || 0;
 
-        user.mantraProgress.set(mantraName, currentCount + 10);
+        user.mantraProgress.set(mantraName, currentCount + incrementAmount);
         await user.save();
         res.json({
             success: true,
