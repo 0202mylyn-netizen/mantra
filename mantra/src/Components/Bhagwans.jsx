@@ -51,7 +51,7 @@ const Bhagwans = () => {
         )}
       </div>
       {isActive && clickedBhagwan && (
-        <div className='mt-2 animate-fadeIn'>
+        <div className='mt-2 animate-fadeIn max-w-sm mx-auto'>
           <BhagwanSaadhana clickedBhagwan={clickedBhagwan}
         />
         </div>

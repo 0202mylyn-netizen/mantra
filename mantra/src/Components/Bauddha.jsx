@@ -49,7 +49,7 @@ const Bauddha = () => {
               <div className='flex flex-wrap justify-center gap-1'>
                 {buddhaMantras.map(bud=>(
                   <button key={bud.id}
-                      className={`px-2 py-2 rounded-xl text-sm sm:text-lg transition-all duration-200 border border-amber-300/60
+                      className={`px-2 rounded-xl text-sm sm:text-lg transition-all duration-200 border border-amber-300/60
                                 ${(clickedBud?.id === bud.id)
                                   ? 'bg-amber-600 text-white shadow-md shadow-amber-200' 
                                   : 'bg-white/90 text-amber-900/80'
@@ -82,9 +82,11 @@ const Bauddha = () => {
           )}
         </div>
         {isActive && clickedBud && clickedBudd && (
-          <BauddhaSaadhana 
-            clickedBudd={clickedBudd}
-          />
+          <div className='max-w-sm mx-auto'>
+            <BauddhaSaadhana 
+              clickedBudd={clickedBudd}
+            />
+          </div>
         )}
     </div>
   )

@@ -47,7 +47,7 @@ const Tridevis = () => {
                                 <button 
                                     key={devi.id}
                                     onClick={()=>handleClickedDevis(devi)}
-                                    className={`px-2 py-2 rounded-xl font-medium transition-all duration-200 border border-amber-300/60
+                                    className={`px-2 py-1 rounded-xl font-medium transition-all duration-200 border border-amber-300/60
                                         ${(clickedDevis?.id === devi.id)
                                             ? 'bg-amber-700/80 text-white shadow-md shadow-amber-200' 
                                             : 'bg-white/90 text-amber-900/80'}`}

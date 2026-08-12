@@ -79,9 +79,11 @@ const DivyaShakti = () => {
         )}
       </div>
       {isActive && clickedShaktis && clickedDivyaShaktis && (
-        <DivyasSaadhana
+        <div className='max-w-sm mx-auto'>
+          <DivyasSaadhana
             clickedDivyaShaktis={clickedDivyaShaktis}
-        />
+          />
+        </div>
       )}
     </div>
   )
