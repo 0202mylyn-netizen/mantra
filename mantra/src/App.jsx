@@ -11,6 +11,7 @@ import FeedbackSection from './Components/FeedbackSection'
 import Navbar from './Components/Navbar'
 import { AuthProvider } from './Components/AuthContext'
 import Footer from './Components/Footer'
+import RulesReg from './Components/RulesReg'
 
 export const ClickedContext = createContext();
 
@@ -34,6 +35,7 @@ const App = () => {
           <Avataras/>
           <Devis/>
           <DivyaShakti/>
+          <RulesReg/>
           <Footer/>
         </div>
       </AuthProvider>
